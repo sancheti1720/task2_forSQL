@@ -1,0 +1,57 @@
+CREATE TABLE employees 
+(
+    emp_id INTEGER PRIMARY KEY,
+    emp_name TEXT NOT NULL,
+    department TEXT,
+    salary INTEGER,
+    email TEXT UNIQUE
+);
+
+INSERT INTO employees (emp_id, emp_name, department, salary, email)
+VALUES
+(1, 'Rahul Sharma', 'IT', 45000, 'rahul@example.com'),
+(2, 'Priya Patil', 'HR', 40000, 'priya@example.com');
+
+INSERT INTO employees (emp_id, emp_name, department, salary, email)
+VALUES (3, 'Amit Desai', NULL, NULL, 'amit@example.com');
+
+INSERT INTO employees (emp_id, emp_name)
+VALUES (4, 'Sneha Kulkarni');   -- department, salary, email = NULL
+
+UPDATE employees
+SET salary = 50000
+WHERE emp_id = 1;
+
+UPDATE employees
+SET department = 'Finance'
+WHERE department IS NULL;
+
+DELETE FROM employees
+WHERE emp_id = 4;
+
+DELETE FROM employees
+WHERE salary IS NULL;
+
+INSERT INTO employees (emp_id, emp_name, department, salary, email)
+SELECT 10, 'Copied User', department, salary, 'copy@example.com'
+FROM employees
+WHERE emp_id = 2;
+
+CREATE TABLE departments 
+(
+    dept_id INTEGER PRIMARY KEY,
+    dept_name TEXT NOT NULL
+);
+
+CREATE TABLE staff 
+(
+    staff_id INTEGER PRIMARY KEY,
+    staff_name TEXT NOT NULL,
+    dept_id INTEGER,
+    FOREIGN KEY (dept_id) REFERENCES departments(dept_id) ON DELETE CASCADE
+);
+
+INSERT INTO departments VALUES (100, 'Engineering');
+INSERT INTO staff VALUES (1, 'Rohan', 100);
+
+DELETE FROM departments WHERE dept_id = 100;
